@@ -1,0 +1,38 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build & push backend
+        uses: docker/build-push-action@v6
+        with:
+          context: ./Backend/infrastructure-api
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/infrastructure-backend:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/infrastructure-backend:${{ github.sha }}
+
+      - name: Build & push frontend
+        uses: docker/build-push-action@v6
+        with:
+          context: ./Frontend/mon-projet
+          push: true
+          build-args: NEXT_PUBLIC_API_URL=/api
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/infrastructure-frontend:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/infrastructure-frontend:${{ github.sha }}
+
