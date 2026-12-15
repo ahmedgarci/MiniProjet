@@ -30,7 +30,7 @@ export class ProjectsController {
 
   // GET /projects
   @Roles("VIEWER")
-  @Get()
+  @Get() 
   findAll() {
     return this.projectsService.findAll();
   }
