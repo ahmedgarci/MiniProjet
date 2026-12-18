@@ -2,7 +2,7 @@
 import { tokenStore } from "./tokenStorage";
 
 export const API_URL =
-  process.env.NEXT_PUBLIC_BACKEND_URL ?? "http://localhost:3500";
+  process.env.NEXT_PUBLIC_API_URL  ?? "http://localhost:3500";
 
 export async function request<T>(
   path: string,
